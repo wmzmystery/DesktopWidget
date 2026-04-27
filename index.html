@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>System Monitor Widget</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+      color: white;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Helvetica Neue', sans-serif;
+      padding: 10px;
+      -webkit-app-region: drag;
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+    }
+
+    body.collapsed {
+      padding: 8px 12px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      -webkit-app-region: drag;
+    }
+
+    body.collapsed .header {
+      margin-bottom: 0;
+    }
+
+    .title {
+      font-size: 13px;
+      font-weight: 600;
+      letter-spacing: 0.5px;
+      opacity: 0.8;
+    }
+
+    .btn-group {
+      display: flex;
+      gap: 8px;
+      -webkit-app-region: no-drag;
+    }
+
+    .toggle-btn, .close-btn {
+      width: 20px;
+      height: 20px;
+      background: rgba(255, 59, 48, 0.9);
+      border: none;
+      border-radius: 50%;
+      color: white;
+      font-size: 14px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s ease;
+      -webkit-app-region: no-drag;
+    }
+
+    .toggle-btn:hover, .close-btn:hover {
+      background: rgba(255, 59, 48, 1);
+      transform: scale(1.1);
+    }
+
+    .close-btn {
+      background: rgba(255, 149, 0, 0.9);
+    }
+
+    .close-btn:hover {
+      background: rgba(255, 149, 0, 1);
+    }
+
+    #stats {
+      display: grid;
+      gap: 8px;
+      transition: all 0.3s ease;
+      opacity: 1;
+      max-height: 500px;
+    }
+
+    body.collapsed #stats {
+      display: none;
+      opacity: 0;
+      max-height: 0;
+    }
+
+    .stat {
+      background: rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 8px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 11px;
+      transition: all 0.3s ease;
+      position: relative;
+      padding-left: 15px;
+    }
+
+    .stat:hover {
+      background: rgba(255, 255, 255, 0.12);
+      transform: translateX(2px);
+    }
+
+    .stat-label {
+      font-weight: 500;
+      opacity: 0.8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .stat-icon {
+      font-size: 12px;
+    }
+
+    .stat-value {
+      font-weight: 600;
+      font-size: 12px;
+      letter-spacing: 0.3px;
+    }
+
+    .stat.cpu { --accent: #FF3B30; }
+    .stat.ram { --accent: #FF9500; }
+    .stat.storage { --accent: #34C759; }
+    .stat.download { --accent: #00B4FF; }
+    .stat.upload { --accent: #AF52DE; }
+
+    .stat::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 0;
+      height: 100%;
+      width: 3px;
+      background: var(--accent, #007AFF);
+      border-radius: 12px 0 0 12px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <div class="title">System Monitor</div>
+    <div class="btn-group">
+      <button class="toggle-btn" onclick="toggleCollapse()">−</button>
+      <button class="close-btn" onclick="closeApp()">✕</button>
+    </div>
+  </div>
+  <div id="stats">Loading...</div>
+  <script src="renderer.js"></script>
+</body>
+</html>

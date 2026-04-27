@@ -1,0 +1,18 @@
+{
+  "name": "system-monitor-widget",
+  "version": "1.0.0",
+  "description": "Floating system monitor widget for Windows 11",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "electron": "^41.3.0",
+    "systeminformation": "^5.31.5"
+  }
+}
